@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestra Canción ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+overflow:hidden;
+
+}
+
+.container{
+
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.card{
+
+width:360px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+z-index:2;
+
+}
+
+.foto{
+
+width:140px;
+height:140px;
+border-radius:50%;
+border:5px solid white;
+object-fit:cover;
+margin-bottom:20px;
+box-shadow:0 0 20px rgba(255,255,255,.7);
+
+}
+
+h1{
+
+font-size:30px;
+color:white;
+margin-bottom:8px;
+
+}
+
+p{
+
+color:white;
+margin-bottom:30px;
+
+}
+
+.boton{
+
+display:block;
+width:100%;
+padding:16px;
+margin:15px 0;
+text-decoration:none;
+font-size:18px;
+font-weight:bold;
+border-radius:50px;
+transition:.35s;
+
+}
+
+.spotify{
+
+background:#1DB954;
+color:white;
+
+}
+
+.youtube{
+
+background:#FF0000;
+color:white;
+
+}
+
+.boton:hover{
+
+transform:scale(1.05);
+
+}
+
+.footer{
+
+margin-top:30px;
+color:white;
+font-size:14px;
+
+}
+
+.heart{
+
+position:absolute;
+font-size:22px;
+animation:caer linear infinite;
+opacity:.7;
+
+}
+
+@keyframes caer{
+
+0%{
+
+transform:translateY(-120px);
+opacity:0;
+
+}
+
+100%{
+
+transform:translateY(110vh);
+opacity:1;
+
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div id="corazones"></div>
+
+<div class="container">
+
+<div class="card">
+    
+<img src="1 (9).jpeg" class="foto" alt="Nuestra foto">
+
+<h1>❤️ Nuestra Canción ❤️</h1>
+
+<p>
+No importa dónde la escuches...<br>
+Siempre me recordará a ti.
+</p>
+
+<a class="boton spotify"
+href="https://open.spotify.com/intl-es/track/0jqB2X6Ps8HoQnPqoMNsLY?si=0ec8b09b39b34c6e"
+target="_blank">
+
+🎵 Escuchar en Spotify
+
+</a>
+
+<a class="boton youtube"
+href="https://www.youtube.com/watch?v=qEk6Yx3OK8k&list=RDqEk6Yx3OK8k&start_radio=1"
+target="_blank">
+
+▶ Ver en YouTube
+
+</a>
+
+<div class="footer">
+
+Hecho con mucho ❤️
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function crearCorazon(){
+
+const corazon=document.createElement("div");
+
+corazon.className="heart";
+
+corazon.innerHTML="❤️";
+
+corazon.style.left=Math.random()*100+"vw";
+
+corazon.style.animationDuration=4+Math.random()*6+"s";
+
+corazon.style.fontSize=15+Math.random()*25+"px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+
+corazon.remove();
+
+},10000);
+
+}
+
+setInterval(crearCorazon,250);
+
+</script>
+
+</body>
+</html>
